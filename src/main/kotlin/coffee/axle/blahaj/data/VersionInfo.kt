@@ -63,8 +63,8 @@ class VersionInfo private constructor() {
                 "26.1-fabric" to "18.0.2",
                 "26.1.1-fabric" to "18.0.2",
                 "26.1.2-fabric" to "18.0.2",
-                "26.2-fabric" to "20.0.3",
-                "26.3-fabric" to "21.0.1"
+                "26.2-fabric" to "20.0.4",
+                "26.3-fabric" to "21.0.2"
             ),
             // Minecraft Dependency Block
             "mod.mc_dep" to mutableMapOf(
@@ -109,7 +109,44 @@ class VersionInfo private constructor() {
              * I highly doubt the old 1.21.10 (and prior) versions will change, because as douira said, they are unsupported.
              * Furthermore, Sodium does support NEOFORGE in a "beta" state - however i dont actually use neoforge, feel free to PR
              */
-            "deps.sodium" to mutableMapOf<String, String>(),
+            "deps.sodium" to mutableMapOf(
+                "1.21.11-fabric" to "0.8.14+mc1.21.11",
+                "26.1-fabric" to "0.8.8+mc26.1",
+                "26.1.1-fabric" to "0.8.9+mc26.1.1",
+                "26.1.2-fabric" to "0.9.2+mc26.1.2",
+                "26.2r1-fabric" to "0.9.0-beta.3+mc26.2r1",
+                "26.2-fabric" to "0.9.2+mc26.2",
+                "26.3r1-fabric" to "0.9.2-beta.2+mc26.3r1",
+                "26.3-fabric" to "0.9.3+mc26.3",
+                "1.21.1-fabric" to "mc1.21.1-0.8.13-fabric",
+                "1.21.10-fabric" to "mc1.21.10-0.7.3-fabric",
+                "1.21.9-fabric" to "mc1.21.10-0.7.3-fabric",
+                "1.21.6-fabric" to "mc1.21.8-0.7.3-fabric",
+                "1.21.7-fabric" to "mc1.21.8-0.7.3-fabric",
+                "1.21.8-fabric" to "mc1.21.8-0.7.3-fabric",
+                "1.21.4-fabric" to "mc1.21.4-0.6.13-fabric",
+                "1.21.2-fabric" to "mc1.21.3-0.6.13-fabric",
+                "1.21.3-fabric" to "mc1.21.3-0.6.13-fabric",
+                "1.21-fabric" to "mc1.21.1-0.6.13-fabric",
+                "1.20.1-fabric" to "mc1.20.1-0.5.13-fabric",
+                "1.20.6-fabric" to "mc1.20.6-0.5.11",
+                "1.20.5-fabric" to "mc1.20.6-0.5.8",
+                "1.20.3-fabric" to "mc1.20.4-0.5.8",
+                "1.20.4-fabric" to "mc1.20.4-0.5.8",
+                "1.20.2-fabric" to "mc1.20.2-0.5.5",
+                "1.20-fabric" to "mc1.20-0.4.10",
+                "1.19.4-fabric" to "mc1.19.4-0.4.10",
+                "1.19.3-fabric" to "mc1.19.3-0.4.9",
+                "1.19-fabric" to "mc1.19.2-0.4.4",
+                "1.19.1-fabric" to "mc1.19.2-0.4.4",
+                "1.19.2-fabric" to "mc1.19.2-0.4.4",
+                "1.18.2-fabric" to "mc1.18.2-0.4.1",
+                "1.17-fabric" to "mc1.17.1-0.3.4",
+                "1.17.1-fabric" to "mc1.17.1-0.3.4",
+                "1.16.3-fabric" to "mc1.16.5-0.2.0",
+                "1.16.4-fabric" to "mc1.16.5-0.2.0",
+                "1.16.5-fabric" to "mc1.16.5-0.2.0"
+            ),
 
             "deps.iris" to mutableMapOf(
                 "26.3-fabric" to "1.11.7+26.3-fabric",
