@@ -149,7 +149,7 @@ class VersionInfo private constructor() {
             ),
 
             "deps.iris" to mutableMapOf(
-                "26.3-fabric" to "1.11.7+26.3-fabric",
+                "26.3-fabric" to "1.12.3+26.3-fabric",
                 "1.21.11-fabric" to "1.10.8+1.21.11-fabric",
                 "26.2-fabric" to "1.11.4+26.2-fabric",
                 "26.1-fabric" to "1.11.4+26.1-fabric",
