@@ -116,15 +116,16 @@ class VersionInfo private constructor() {
              * Furthermore, Sodium does support NEOFORGE in a "beta" state - however i dont actually use neoforge, feel free to PR
              */
             "deps.sodium" to mutableMapOf(
-                "1.21.11-fabric" to "0.8.14+mc1.21.11",
+                "1.21.11-fabric" to "0.8.15+mc1.21.11",
                 "26.1-fabric" to "0.8.8+mc26.1",
                 "26.1.1-fabric" to "0.8.9+mc26.1.1",
-                "26.1.2-fabric" to "0.9.2+mc26.1.2",
+                "26.1.2-fabric" to "0.9.4+mc26.1.2",
                 "26.2r1-fabric" to "0.9.0-beta.3+mc26.2r1",
-                "26.2-fabric" to "0.9.2+mc26.2",
+                "26.2-fabric" to "0.9.4+mc26.2",
                 "26.3r1-fabric" to "0.9.2-beta.2+mc26.3r1",
                 "26.3-fabric" to "0.9.4+mc26.3",
-                "1.21.1-fabric" to "mc1.21.1-0.8.13-fabric",
+                "26.4r2-fabric" to "0.9.4-beta.2+mc26.4r2",
+                "1.21.1-fabric" to "mc1.21.1-0.8.14-fabric",
                 "1.21.10-fabric" to "mc1.21.10-0.7.3-fabric",
                 "1.21.9-fabric" to "mc1.21.10-0.7.3-fabric",
                 "1.21.6-fabric" to "mc1.21.8-0.7.3-fabric",
