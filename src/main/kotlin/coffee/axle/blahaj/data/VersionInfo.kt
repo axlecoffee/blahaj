@@ -68,7 +68,7 @@ class VersionInfo private constructor() {
                 "26.1.2-fabric" to "18.0.2",
                 "26.2-fabric" to "20.0.4",
                 "26.3-fabric" to "21.0.2",
-                "26.4-fabric" to "22.0.0-beta.2"
+                "26.4-fabric" to "22.0.0-rc.1"
             ),
             // Minecraft Dependency Block
             "mod.mc_dep" to mutableMapOf(
@@ -125,7 +125,8 @@ class VersionInfo private constructor() {
                 "26.3r1-fabric" to "0.9.2-beta.2+mc26.3r1",
                 "26.3-fabric" to "0.9.4+mc26.3",
                 "26.4r2-fabric" to "0.9.4-beta.2+mc26.4r2",
-                "1.21.1-fabric" to "mc1.21.1-0.8.14-fabric",
+                "26.4-fabric" to "0.9.4+mc26.4",
+                "1.21.1-fabric" to "mc1.21.1-0.8.15-fabric",
                 "1.21.10-fabric" to "mc1.21.10-0.7.3-fabric",
                 "1.21.9-fabric" to "mc1.21.10-0.7.3-fabric",
                 "1.21.6-fabric" to "mc1.21.8-0.7.3-fabric",
@@ -156,6 +157,7 @@ class VersionInfo private constructor() {
             ),
 
             "deps.iris" to mutableMapOf(
+                "26.4-fabric" to "1.12.3+26.4-fabric",
                 "26.3-fabric" to "1.12.3+26.3-fabric",
                 "1.21.11-fabric" to "1.10.8+1.21.11-fabric",
                 "26.2-fabric" to "1.11.4+26.2-fabric",
