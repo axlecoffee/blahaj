@@ -2,7 +2,7 @@
 // SPDX-FileCopyrightText: Axle Coffee <contact@axle.coffee>
 package coffee.axle.blahaj
 
-import BlahajSettings
+import coffee.axle.blahaj.api.BlahajSettings
 import dev.kikugie.stonecutter.build.StonecutterBuildExtension
 import me.modmuss50.mpp.ModPublishExtension
 import net.fabricmc.loom.api.LoomGradleExtensionAPI

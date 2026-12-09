@@ -89,8 +89,10 @@ class VersionInfo private constructor() {
                 "26.4-fabric" to ">=26.4"
             ),
             // Fabric Language Kotlin (MC-version independent, uses "*" wildcard)
+            // stays on the newest 2.4-series FLK; newer Kotlin bundles break mods compiling
+            // with older Kotlin (compiler metadata only reads one minor ahead)
             "deps.flk" to mutableMapOf(
-                "*" to "1.14.4+kotlin.2.5.0"
+                "*" to "1.14.2+kotlin.2.4.21"
             ),
 
             // Mocha - this is my personal abstraction library that I will soon use in all my mods

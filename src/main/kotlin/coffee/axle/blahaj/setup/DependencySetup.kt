@@ -4,12 +4,15 @@ package coffee.axle.blahaj.setup
 
 import net.fabricmc.loom.api.LoomGradleExtensionAPI
 import coffee.axle.blahaj.BlahajBuild
+import coffee.axle.blahaj.data.VersionResolver
+import org.gradle.api.Project
 import org.gradle.api.artifacts.ExternalModuleDependency
 import org.gradle.api.artifacts.dsl.DependencyHandler
 import org.gradle.kotlin.dsl.DependencyHandlerScope
 import org.gradle.kotlin.dsl.getByType
 import org.gradle.kotlin.dsl.the
 import systems.manifold.ManifoldExtension
+import java.io.File
 
 fun DependencyHandler.minecraft(dependencyNotation: Any) = add("minecraft", dependencyNotation)
 fun DependencyHandler.implementation(dependencyNotation: Any) = add("implementation", dependencyNotation)
@@ -124,9 +127,7 @@ fun dependencies(template: BlahajBuild): DependencyHandlerScope.() -> Unit = { v
         modImplementation("net.fabricmc.fabric-api:fabric-api:${getVersion("deps.fapi")}")
         modImplementation("net.fabricmc:fabric-loader:${getVersion("deps.fabric_loader")}")
 
-        getVersion("deps.flk")?.let {
-            modImplementation("net.fabricmc:fabric-language-kotlin:$it")
-        }
+        resolveFlk(template)?.let { modImplementation("net.fabricmc:fabric-language-kotlin:$it") }
 
 //        if (setting("runtime.sodium"))
 //            modRuntimeOnly(depsHandler.modrinth("sodium", when (mod.mcVersion) {
@@ -172,4 +173,42 @@ fun getYarnVersion(mcVersion: String): String = when (mcVersion) {
     "1.21.1" -> "net.fabricmc:yarn:1.21.1+build.3"
     "1.21.4" -> "net.fabricmc:yarn:1.21.4+build.4"
     else -> ""
+}
+
+private val kotlinPluginVersionRegex = Regex("""kotlin\("(?:jvm|plugin\.serialization)"\) version "([^"]+)"""")
+
+// FLK releases bundle the Kotlin they were built with (1.14.2+kotlin.2.4.21) and a Kotlin compiler
+// can't read metadata newer than itself, so the 2.4 default covers any compiler up to 2.4.
+// Only chase a newer series when the mod actually declares it, via config or settings.gradle.kts.
+private fun resolveFlk(template: BlahajBuild): String? {
+    val project = template.project
+    val default = template.getVersion("deps.flk")?.toString()
+
+    val requested = template.config.kotlinVersion
+        ?: project.declaredKotlinVersion()?.takeIf { it.isNewerThan(default?.kotlinSeries() ?: listOf(2, 4)) }
+        ?: return default
+
+    val series = requested.split('.').take(2).joinToString(".")
+    return VersionResolver.resolveFlkForKotlin(series)
+        ?: default.also { project.logger.warn("[Blahaj] No FLK release bundles Kotlin $series, falling back to $it") }
+}
+
+private fun String.kotlinSeries(): List<Int> =
+    substringAfter("+kotlin.", "").split('.').map { it.toIntOrNull() ?: Int.MAX_VALUE }
+
+private fun String.isNewerThan(other: List<Int>): Boolean {
+    val parts = split('.').map { it.toIntOrNull() ?: 0 }
+    for (i in parts.indices) {
+        val otherPart = other.getOrElse(i) { 0 }
+        if (parts[i] != otherPart) return parts[i] > otherPart
+    }
+    return parts.size > other.size
+}
+
+private fun Project.declaredKotlinVersion(): String? {
+    for (name in listOf("settings.gradle.kts", "settings.gradle")) {
+        val file = File(rootDir, name)
+        if (file.exists()) return kotlinPluginVersionRegex.find(file.readText())?.groupValues[1]
+    }
+    return null
 }

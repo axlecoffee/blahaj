@@ -79,6 +79,18 @@ object VersionResolver {
         return parseXmlTag(xml, "release") ?: parseXmlTag(xml, "latest")
     }
 
+    private val flkCache = mutableMapOf<String, String>()
+
+    // Newest FLK release bundling the given Kotlin series, e.g. "2.4" -> 1.14.2+kotlin.2.4.21
+    fun resolveFlkForKotlin(kotlinSeries: String): String? {
+        flkCache[kotlinSeries]?.let { return it }
+        val xml = fetch("https://maven.fabricmc.net/net/fabricmc/fabric-language-kotlin/maven-metadata.xml") ?: return null
+        // maven-metadata lists oldest first, so the last match in the series is the newest
+        return parseAllXmlTags(xml, "version")
+            .lastOrNull { it.substringAfter("+kotlin.", "").startsWith("$kotlinSeries.") }
+            ?.also { flkCache[kotlinSeries] = it }
+    }
+
     private fun resolveFapiForMc(mcVersion: String): String? {
         if (fapiCache.isEmpty()) {
             populateFapiCache()

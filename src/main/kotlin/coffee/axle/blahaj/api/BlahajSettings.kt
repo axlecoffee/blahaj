@@ -1,3 +1,4 @@
+package coffee.axle.blahaj.api
 // SPDX-License-Identifier: CC-BY-4.0
 // SPDX-FileCopyrightText: Axle Coffee <contact@axle.coffee>
 import me.modmuss50.mpp.platforms.curseforge.CurseforgeDependencyContainer
@@ -5,7 +6,6 @@ import me.modmuss50.mpp.platforms.modrinth.ModrinthDependencyContainer
 import org.gradle.api.artifacts.Dependency
 import org.gradle.api.artifacts.dsl.DependencyHandler
 import coffee.axle.blahaj.BlahajBuild
-import coffee.axle.blahaj.api.ModData
 import coffee.axle.blahaj.setup.*
 
 open class BlahajSettings {
