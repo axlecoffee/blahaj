@@ -16,7 +16,7 @@ plugins {
 
 group = "coffee.axle.blahaj"
 
-val baseVersion = "3.4.0"
+val baseVersion = "3.4.1"
 val stonecutterVer = "0.9.8"
 
 // `publishSnapshot` publishes blahaj as a dated snapshot (VERSION-YYMMDD-SNAPSHOT) to the snapshots repo
@@ -191,9 +191,25 @@ tasks.register("updateVersions") {
 
         logger.lifecycle("[Blahaj] Fetching latest FLK...")
         fetch("https://maven.fabricmc.net/net/fabricmc/fabric-language-kotlin/maven-metadata.xml")?.let { xml ->
-            val latest = parseXmlTag(xml, "release") ?: parseXmlTag(xml, "latest")
+            // stay within the Kotlin series the default already bundles; jumping series (e.g. to
+            // a 2.5 bundle) breaks mods compiling with older Kotlin
+            val versions = mutableListOf<String>()
+            var searchFrom = 0
+            while (true) {
+                val start = xml.indexOf("<version>", searchFrom)
+                if (start == -1) break
+                val end = xml.indexOf("</version>", start)
+                if (end == -1) break
+                versions.add(xml.substring(start + 9, end).trim())
+                searchFrom = end + 10
+            }
+            val series = Regex(""""deps\.flk" to mutableMapOf\(\s*"\*" to "[^"]*\+kotlin\.(\d+\.\d+)""")
+                .find(content)?.groupValues?.get(1)
+            val latest = series?.let { s ->
+                versions.lastOrNull { it.substringAfter("+kotlin.", "").startsWith("$s.") }
+            } ?: parseXmlTag(xml, "release") ?: parseXmlTag(xml, "latest")
             if (latest != null) {
-                logger.lifecycle("  Latest FLK: $latest")
+                logger.lifecycle("  Latest FLK in series $series: $latest")
                 updateEntry("deps.flk", "*", latest)
             }
         }
