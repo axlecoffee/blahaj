@@ -66,8 +66,8 @@ class VersionInfo private constructor() {
                 "26.1-fabric" to "18.0.2",
                 "26.1.1-fabric" to "18.0.2",
                 "26.1.2-fabric" to "18.0.2",
-                "26.2-fabric" to "20.0.4",
-                "26.3-fabric" to "21.0.2",
+                "26.2-fabric" to "20.0.5",
+                "26.3-fabric" to "21.0.3",
                 "26.4-fabric" to "22.0.0-rc.1"
             ),
             // Minecraft Dependency Block
