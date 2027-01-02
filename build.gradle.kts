@@ -16,7 +16,7 @@ plugins {
 
 group = "coffee.axle.blahaj"
 
-val baseVersion = "3.4.1"
+val baseVersion = "3.4.2"
 val stonecutterVer = "0.9.8"
 
 // `publishSnapshot` publishes blahaj as a dated snapshot (VERSION-YYMMDD-SNAPSHOT) to the snapshots repo

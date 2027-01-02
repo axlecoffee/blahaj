@@ -25,7 +25,8 @@ class VersionInfo private constructor() {
                 "26.1.2-fabric" to "0.19.2", // TODO: update to 0.19.3 if needed 
                 "26.2-fabric" to "0.19.3",
                 "26.3-fabric" to "0.19.5", // 2026-08-28 released, 26.3 released after, assume all clients will be on 0.19.5 or newer, not older
-                "26.4-fabric" to "0.20.1"
+                "26.4-fabric" to "0.20.1",
+                "26.4.1-fabric" to "0.20.1"
             ),
             // Fabric API
             "deps.fapi" to mutableMapOf(
@@ -48,7 +49,8 @@ class VersionInfo private constructor() {
 
                 "26.3-fabric" to "0.160.5+26.3",
 
-                "26.4-fabric" to "0.169.1+26.4"
+                "26.4-fabric" to "0.169.1+26.4",
+                "26.4.1-fabric" to "0.170.1+26.4.1"
             ),
             // Forge Config API Port
             "deps.forgeconfigapi" to mutableMapOf(
@@ -68,7 +70,8 @@ class VersionInfo private constructor() {
                 "26.1.2-fabric" to "18.0.2",
                 "26.2-fabric" to "20.0.5",
                 "26.3-fabric" to "21.0.3",
-                "26.4-fabric" to "22.0.0"
+                "26.4-fabric" to "22.0.0",
+                "26.4.1-fabric" to "22.0.0"
             ),
             // Minecraft Dependency Block
             "mod.mc_dep" to mutableMapOf(
@@ -86,7 +89,8 @@ class VersionInfo private constructor() {
                 "26.1.2-neoforge" to "[26.1.2,)",
                 "26.2-fabric" to ">=26.2",
                 "26.3-fabric" to ">=26.3",
-                "26.4-fabric" to ">=26.4"
+                "26.4-fabric" to ">=26.4",
+                "26.4.1-fabric" to ">=26.4"
             ),
             // Fabric Language Kotlin (MC-version independent, uses "*" wildcard)
             // stays on the newest 2.4-series FLK; newer Kotlin bundles break mods compiling
@@ -106,6 +110,7 @@ class VersionInfo private constructor() {
                 "26.2-fabric" to "",
                 "26.3-fabric" to "",
                 "26.4-fabric" to "",
+                "26.4.1-fabric" to "",
             ),
             /**
              * Sodium is extremely interesting
@@ -128,6 +133,7 @@ class VersionInfo private constructor() {
                 "26.3-fabric" to "0.9.4+mc26.3",
                 "26.4r2-fabric" to "0.9.4-beta.2+mc26.4r2",
                 "26.4-fabric" to "0.9.4+mc26.4",
+                "26.4.1-fabric" to "0.9.4+mc26.4",
                 "1.21.1-fabric" to "mc1.21.1-0.8.15-fabric",
                 "1.21.10-fabric" to "mc1.21.10-0.7.3-fabric",
                 "1.21.9-fabric" to "mc1.21.10-0.7.3-fabric",
@@ -216,7 +222,8 @@ class VersionInfo private constructor() {
                 "26.2-fabric" to "1.0.2+build.1+mc26.1",
                 // TODO: fact check
                 "26.3-fabric" to "1.0.2+build.1+mc26.1",
-                "26.4-fabric" to "1.0.2+build.1+mc26.1"
+                "26.4-fabric" to "1.0.2+build.1+mc26.1",
+                "26.4.1-fabric" to "1.0.2+build.1+mc26.1"
 
             ),
             // Curseforge/Modrinth Version Targets
@@ -235,7 +242,8 @@ class VersionInfo private constructor() {
                 "26.1.2-neoforge" to "26.1.2",
                 "26.2-fabric" to "26.2",
                 "26.3-fabric" to "26.3",
-                "26.4-fabric" to "26.4"
+                "26.4-fabric" to "26.4",
+                "26.4.1-fabric" to "26.4.1"
             )
         )
 
